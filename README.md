@@ -12,6 +12,10 @@
   <img src="https://img.shields.io/badge/AWS_WAF-Protected-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS WAF" />
 </p>
 
+<p align="center">
+  <a href="#-attack-simulations"><img src="https://img.shields.io/badge/Attack%20Simulations-View%20Evidence-FF9900?style=for-the-badge" alt="Jump to Attack Simulations" /></a>
+</p>
+
 > A production-style AWS web server environment built from scratch with Terraform, designed around private networking, least privilege, redundancy, monitoring, encryption, and automated deployment.
 
 ![Architecture Diagram](Diagram/Diagram.png)
@@ -34,7 +38,7 @@ Behind that flow, the environment adds:
 - VPC Flow Logs + CloudWatch for visibility and monitoring
 - Docker as a future packaging and web-testing path for deploying and testing the complete website
 - GitHub Actions CI/CD for Terraform validation, planning, and infrastructure deployment
-- A planned WAF security-testing phase using controlled web attack simulations
+- A controlled WAF rate-limit simulation using high-volume web requests
 
 This project combines cloud engineering + cloud security + Infrastructure-as-Code + DevSecOps in one environment.
 
@@ -54,7 +58,7 @@ This project combines cloud engineering + cloud security + Infrastructure-as-Cod
 - [Deployment Instructions](#-deployment-instructions)
 - [CI/CD](#-cicd)
 - [Docker](#-docker)
-- [Security Validation — Planned](#-security-validation--planned)
+- [Attack Simulations](#-attack-simulations)
 - [What I Learned](#-what-i-learned)
 - [Portfolio Evidence](#-portfolio-evidence)
 - [Technologies](#%EF%B8%8F-technologies)
@@ -148,15 +152,14 @@ This project was intentionally designed around defense in depth rather than rely
 
 AWS WAF is placed in front of the ALB and uses automatic protection to inspect incoming web traffic.
 
-Future testing will validate the WAF using controlled requests such as:
+Controlled testing has started with a DOS rate-limit simulation. The rule and
+evidence are documented in the [Attack Simulations](#-attack-simulations)
+section. Further controlled validation could include:
 
 - Directory traversal
 - Injection-style requests
 - Suspicious URL/request patterns
 - Other common web attack simulations
-- Controlled high-volume request testing
-
-> Attack simulations are a future validation phase and are not being presented as completed yet.
 
 ### 2. Network Segmentation
 
@@ -609,7 +612,7 @@ The GitHub Actions workflow in [`.github/workflows/terraform.yml`](.github/workf
 
 On pull requests and pushes to `main`, the workflow checks formatting, initializes Terraform using the S3 remote-state backend, validates the configuration, and creates a plan. It applies the configuration automatically only for a push to `main`; pull requests do not apply infrastructure changes. The remote state gives CI/CD a consistent record of the deployed resources, while the plan lets proposed changes be reviewed before deployment.
 
-The pipeline's purpose is to make infrastructure changes repeatable: it verifies Terraform changes, shows what AWS resources will change, and applies them to the main environment after a push to `main`. The current workflow handles infrastructure only. It does not yet build or deploy the Docker web application or run WAF attack simulations; deploying and testing the full website with Docker is a future extension.
+The pipeline's purpose is to make infrastructure changes repeatable: it verifies Terraform changes, shows what AWS resources will change, and applies them to the main environment after a push to `main`. The current workflow handles infrastructure only. It does not build or deploy the Docker web application or run WAF attack simulations; the DOS simulation documented below was run separately from CI/CD.
 
 ```text
 Pull request or push to main
@@ -637,11 +640,23 @@ The current EC2 launch template installs Apache and serves a basic page; it does
 
 ---
 
-## 🧪 Security Validation — Planned
+## 🧪 Attack Simulations
 
-After the core infrastructure is complete, I will use controlled security testing to validate the WAF and monitoring pipeline.
+The DOS rate-limit simulation demonstrates the WAF blocking requests from an
+IP address after it exceeds 100 requests in the 60-second evaluation window.
+The block remains in effect while the request rate stays above the limit; this
+rule does not configure a fixed-duration ban. See the
+[rule explanation](Attack%20Simulations/DOS%20ATTACK/rule.md) for the Terraform
+rule and details.
 
-Planned flow:
+The simulation was run against the project infrastructure. Its video
+demonstration shows the requests and resulting behavior, including the
+CloudWatch logs:
+
+- [DOS simulation video](Attack%20Simulations/DOS%20ATTACK/DOS%20VIDEO%20DEMO.mp4)
+- [DOS simulation script](Attack%20Simulations/DOS%20ATTACK/DOS.py)
+
+The request flow is:
 
 ```text
 Controlled Attack Request
@@ -661,11 +676,12 @@ Controlled Attack Request
        └──► Logs / Monitoring
 ```
 
-The goal is to demonstrate the complete security lifecycle:
+This controlled test demonstrates the security lifecycle:
 
 Attack → Detection/Filtering → Logging → Investigation
 
-Evidence will include screenshots, logs, WAF results, and a video demonstration.
+Other attack simulations and broader WAF validation remain possible future
+testing.
 
 ---
 
@@ -818,4 +834,6 @@ The project focuses on understanding the full infrastructure lifecycle:
 
 > Design → Deploy → Secure → Monitor → Automate → Test → Document
 
-The final WAF testing phase will add controlled attack simulations and evidence showing how the security controls respond to hostile web traffic.
+A controlled DOS rate-limit simulation demonstrates how the WAF responds to
+high request volumes; its rule and video evidence are documented in the
+[Attack Simulations](#-attack-simulations) section.
