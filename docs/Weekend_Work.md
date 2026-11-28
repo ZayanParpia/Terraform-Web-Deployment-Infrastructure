@@ -6,14 +6,14 @@ Writing rules for the WAF
 
 
 
-* DDOS Against the WAF 
+* DDOS Against the WAF
 * AZ zone down
-* Directory traversal 
+* Directory traversal
 * One more attack vector
 
 
 
 
 
-Simulate a realistic web server using docker on the EC2 Instance 
+Simulate a realistic web server using docker on the EC2 Instance.
 
