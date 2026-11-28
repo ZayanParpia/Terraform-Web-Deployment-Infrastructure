@@ -11,7 +11,7 @@ resource "aws_wafv2_web_acl" "terraform_capstone_web_acl" {
 
   rule {
     name     = "rate-limit-per-ip"
-    priority = 1
+    priority = 2
 
     action {
       block {}
