@@ -31,7 +31,7 @@ resource "aws_wafv2_web_acl" "terraform_capstone_web_acl" {
       sampled_requests_enabled   = true
     }
   }
-  
+
   rule {
     name     = "BlockDirectoryTraversal"
     priority = 1
@@ -61,11 +61,11 @@ resource "aws_wafv2_web_acl" "terraform_capstone_web_acl" {
       sampled_requests_enabled   = true
     }
   }
-visibility_config {
-  cloudwatch_metrics_enabled = true
-  metric_name                = "terraform-capstone-web-acl"
-  sampled_requests_enabled   = true
-}
+  visibility_config {
+    cloudwatch_metrics_enabled = true
+    metric_name                = "terraform-capstone-web-acl"
+    sampled_requests_enabled   = true
+  }
 }
 
 resource "aws_wafv2_web_acl_association" "terraform_capstone_web_acl_association" {
