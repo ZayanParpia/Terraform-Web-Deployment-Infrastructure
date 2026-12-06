@@ -54,7 +54,7 @@ resource "aws_wafv2_web_acl" "terraform_capstone_web_acl" {
         }
       }
     }
-  #test
+    #test
     visibility_config {
       cloudwatch_metrics_enabled = true
       metric_name                = "BlockDirectoryTraversal"
