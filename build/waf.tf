@@ -32,35 +32,35 @@ resource "aws_wafv2_web_acl" "terraform_capstone_web_acl" {
     }
   }
 
-  rule {
-    name     = "BlockDirectoryTraversal"
-    priority = 1
+  # rule {
+  #   name     = "BlockDirectoryTraversal"
+  #   priority = 1
 
-    override_action {
-      none {}
-    }
+  #   override_action {
+  #     none {}
+  #   }
 
-    statement {
-      managed_rule_group_statement {
-        name        = "AWSManagedRulesCommonRuleSet"
-        vendor_name = "AWS"
+  #   statement {
+  #     managed_rule_group_statement {
+  #       name        = "AWSManagedRulesCommonRuleSet"
+  #       vendor_name = "AWS"
 
-        rule_action_override {
-          name = "GenericLFI_URIPATH"
+  #       rule_action_override {
+  #         name = "GenericLFI_URIPATH"
 
-          action_to_use {
-            block {}
-          }
-        }
-      }
-    }
-    #test
-    visibility_config {
-      cloudwatch_metrics_enabled = true
-      metric_name                = "BlockDirectoryTraversal"
-      sampled_requests_enabled   = true
-    }
-  }
+  #         action_to_use {
+  #           block {}
+  #         }
+  #       }
+  #     }
+  #   }
+  #   #test
+  #   visibility_config {
+  #     cloudwatch_metrics_enabled = true
+  #     metric_name                = "BlockDirectoryTraversal"
+  #     sampled_requests_enabled   = true
+  #   }
+  # }
   visibility_config {
     cloudwatch_metrics_enabled = true
     metric_name                = "terraform-capstone-web-acl"
