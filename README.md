@@ -152,11 +152,11 @@ This project was intentionally designed around defense in depth rather than rely
 
 AWS WAF is placed in front of the ALB and uses automatic protection to inspect incoming web traffic.
 
-Controlled testing has started with a DOS rate-limit simulation. The rule and
-evidence are documented in the [Attack Simulations](#-attack-simulations)
-section. Further controlled validation could include:
+Controlled testing has covered a DOS rate-limit simulation and a directory
+traversal simulation. The rules and evidence are documented in the
+[Attack Simulations](#-attack-simulations) section. Further controlled
+validation could include:
 
-- Directory traversal
 - Injection-style requests
 - Suspicious URL/request patterns
 - Other common web attack simulations
@@ -642,6 +642,8 @@ The current EC2 launch template installs Apache and serves a basic page; it does
 
 ## 🧪 Attack Simulations
 
+### **DOS/DDOS SIMULATION**
+
 The DOS rate-limit simulation demonstrates the WAF blocking requests from an
 IP address after it exceeds 100 requests in the 60-second evaluation window.
 The block remains in effect while the request rate stays above the limit; this
@@ -655,6 +657,20 @@ CloudWatch logs:
 
 - [DOS simulation video](Attack%20Simulations/DOS%20ATTACK/DOS%20VIDEO%20DEMO.mp4)
 - [DOS simulation script](Attack%20Simulations/DOS%20ATTACK/DOS.py)
+
+### **DIRECTORY TRAVERSAL SIMULATION**
+
+The `BlockDirectoryTraversal` rule uses AWS WAF's managed Common Rule Set
+and overrides `GenericLFI_URIPATH` to block directory-traversal and local
+file-inclusion patterns in the request URI.
+
+The [DT DEMO video](Attack%20Simulations/Directory%20Traversal/DT%20DEMO.mp4)
+shows the WAF rule blocking requests when common directory-traversal paths or
+file extensions are added to the URL. With the rule enabled, these requests
+receive a `403 Forbidden` response. The video is also featured on the
+[project portfolio page](https://zayanparpia.github.io/Portfolio/terraform-web-capstone.html).
+
+- [Directory Traversal rule](Attack%20Simulations/Directory%20Traversal/Rule.md)
 
 The request flow is:
 
