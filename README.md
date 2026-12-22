@@ -846,10 +846,4 @@ All attack simulations are intended for controlled testing of infrastructure tha
 
 Secure AWS Web Infrastructure with Terraform is a hands-on cloud security project where I designed and deployed a web application environment using private EC2 instances, ALB, AWS WAF, Auto Scaling, NAT, SSM, IAM, KMS, S3, CloudWatch, VPC Flow Logs, Docker, and CI/CD.
 
-The project focuses on understanding the full infrastructure lifecycle:
 
-> Design → Deploy → Secure → Monitor → Automate → Test → Document
-
-A controlled DOS rate-limit simulation demonstrates how the WAF responds to
-high request volumes; its rule and video evidence are documented in the
-[Attack Simulations](#-attack-simulations) section.
